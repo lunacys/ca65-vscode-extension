@@ -248,6 +248,14 @@ connection.onRequest('ca65/dumpSymbolTables', () => {
     }
 });
 
+// Clear config cache after any change
+connection.onDidChangeConfiguration((change) => {
+    if (change.settings?.ca65) {
+        connection.console.info('Changed settings');
+        documentSettings.clear();
+    }
+});
+
 // --- Event Listeners ---
 documents.onDidChangeContent(async (change) => {
     await updateAndValidate(change.document);

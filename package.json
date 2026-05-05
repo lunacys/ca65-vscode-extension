@@ -119,6 +119,50 @@
                     "type": "boolean",
                     "description": "Enables `--feature line_continuations` for ca65 diagnostics. Please ensure that your ca65 executable supports this feature if you enable this setting.",
                     "default": false
+                },
+                "ca65.cpuType": {
+                    "type": "string",
+                    "description": "Set the default for the CPU type. Determines which instructions and addressing modes are accepted. Leave empty to not specify a CPU (uses ca65 default).",
+                    "default": "default",
+                    "enum": [
+                        "default",
+                        "6502",
+                        "6502X",
+                        "6502DTV",
+                        "65SC02",
+                        "65C02",
+                        "W65C02",
+                        "65CE02",
+                        "4510",
+                        "45GS02",
+                        "HuC6280",
+                        "M740",
+                        "65816",
+                        "sweet16"
+                    ],
+                    "enumDescriptions": [
+                        "Default NMOS 6502 (no --cpu flag)",
+                        "NMOS 6502 (all legal instructions)",
+                        "NMOS 6502 with all undocumented instructions",
+                        "The emulated CPU of the C64DTV device",
+                        "First CMOS instruction set (no bit manipulation, no wai/stp)",
+                        "CMOS with Rockwell extensions",
+                        "Full CMOS instruction set (has bit manipulation and wai/stp)",
+                        "CMOS with CSG extensions",
+                        "The CPU of the Commodore C65",
+                        "The CPU of the Commodore MEGA65",
+                        "The CPU of the PC engine",
+                        "A Microcontroller by Mitsubishi",
+                        "The CPU of the SNES, and the SCPU",
+                        "An interpreter for a pseudo 16 bit CPU"
+                    ]
+                },
+                "ca65.additionalArguments": {
+                    "type": "array",
+                    "description": "A list of additional command line arguments that will be included during compiler execution.",
+                    "items": {
+                        "type":"string"
+                    }
                 }
             }
         },

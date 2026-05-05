@@ -154,7 +154,7 @@ async function getCompilerDiagnosticsForUnit(
     const filePath = URI.parse(textDocument.uri).fsPath;
     const relativeFilePath = path.relative(workspaceRoot, filePath);
 
-    const args = [relativeFilePath, '-o', process.platform === 'win32' ? 'NUL' : '/dev/null'];
+    let args = [relativeFilePath, '-o', process.platform === 'win32' ? 'NUL' : '/dev/null'];
 
     if (settings.implicitImports) args.push('--auto-import');
 
@@ -167,6 +167,14 @@ async function getCompilerDiagnosticsForUnit(
 
     if (settings.lineContinuations) {
         args.push('--feature', 'line_continuations');
+    }
+
+    if (settings.cpuType && settings.cpuType !== 'default') {
+        args.push('--cpu', settings.cpuType);
+    }
+
+    if (settings.additionalArguments && settings.additionalArguments.length > 0) {
+        args = args.concat(settings.additionalArguments);
     }
 
     let stderr = '';
